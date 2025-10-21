@@ -1,0 +1,23 @@
+# Uploads Directory Security
+# Prevent PHP execution in uploads directory
+
+# Disable PHP
+<FilesMatch "\.php$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Allow only specific file types
+<FilesMatch "\.(jpg|jpeg|png|gif|pdf|doc|docx)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
+# Prevent directory browsing
+Options -Indexes
+
+# Prevent .htaccess from being viewed
+<Files .htaccess>
+    Order allow,deny
+    Deny from all
+</Files>
